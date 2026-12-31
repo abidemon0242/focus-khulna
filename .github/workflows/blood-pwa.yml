@@ -1,0 +1,69 @@
+name: Blood and PWA validation
+
+on:
+  push:
+    branches: [experiment/blood-port]
+    paths:
+      - "blood/**"
+      - "preview/**"
+      - ".github/workflows/blood-pwa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Check out isolated experiment
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install native and WebAssembly linkers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld
+
+      - name: Install pinned Blood compiler
+        shell: bash
+        run: |
+          set -euo pipefail
+          version="0.0.29"
+          archive="blood-${version}-linux-x86_64.tar.gz"
+          url="https://github.com/anomalyco/blood/releases/download/v${version}/${archive}"
+          expected="9b79537d6096747979ea1d63d92a14aacd4a041ab8e1b4c6e8e74329ab421083"
+          mkdir -p "$RUNNER_TEMP/blood"
+          curl --fail --location --silent --show-error "$url" -o "$RUNNER_TEMP/$archive"
+          echo "${expected}  $RUNNER_TEMP/$archive" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/blood"
+          test -x "$RUNNER_TEMP/blood/blood"
+          test -s "$RUNNER_TEMP/blood/std-store/sysroot.k2"
+          echo "$RUNNER_TEMP/blood" >> "$GITHUB_PATH"
+
+      - name: Verify Blood compiler
+        run: blood --version
+
+      - name: Check Blood source
+        working-directory: blood
+        run: blood check
+
+      - name: Run Blood tests
+        working-directory: blood
+        run: blood test
+
+      - name: Build WebAssembly probe
+        working-directory: blood
+        run: blood build probe.main --target wasm32-unknown-unknown --emit exe -o ../preview/blood-probe.wasm
+
+      - name: Validate PWA files
+        run: |
+          node --check preview/assets/app.js
+          node --check preview/sw.js
+          node -e "const fs=require('fs'); const m=JSON.parse(fs.readFileSync('preview/manifest.webmanifest','utf8')); if(m.display!=='standalone'||!m.start_url||!m.icons?.length) process.exit(1);"
+          test -s preview/index.html
+          test -s preview/assets/app.css
+          test -s preview/assets/app.js
+          test -s preview/sw.js
