@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   validate:
@@ -19,8 +19,6 @@ jobs:
     steps:
       - name: Check out isolated experiment
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
-        with:
-          persist-credentials: false
 
       - name: Install native and WebAssembly linkers
         run: |
@@ -65,15 +63,11 @@ jobs:
           const bytes = fs.readFileSync('preview/blood-probe.wasm');
           const module = new WebAssembly.Module(bytes);
           const imports = WebAssembly.Module.imports(module);
-          const exports = WebAssembly.Module.exports(module);
-          console.log('Wasm imports:', JSON.stringify(imports));
-          console.log('Wasm exports:', JSON.stringify(exports));
           if (imports.length !== 0) throw new Error('Probe unexpectedly requires imports');
           const { instance } = await WebAssembly.instantiate(bytes, {});
-          const entry = instance.exports.main ?? instance.exports._start;
-          if (typeof entry !== 'function') throw new Error('No callable main or _start export');
-          const result = entry();
-          if (result !== 0 && result !== undefined) throw new Error('Blood probe returned ' + result);
+          if (typeof instance.exports.main !== 'function') throw new Error('No callable main export');
+          const result = instance.exports.main();
+          if (result !== 0) throw new Error('Blood probe returned ' + result);
           console.log('Blood WebAssembly probe executed successfully');
           NODE
 
@@ -86,3 +80,16 @@ jobs:
           test -s preview/assets/app.css
           test -s preview/assets/app.js
           test -s preview/sw.js
+          test -s preview/blood-probe.wasm
+
+      - name: Publish verified WebAssembly to the experiment branch
+        run: |
+          git add preview/blood-probe.wasm
+          if git diff --cached --quiet; then
+            echo "WebAssembly artifact is already current."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Publish tested Blood WebAssembly probe [skip ci]"
+          git push origin HEAD:experiment/blood-port
