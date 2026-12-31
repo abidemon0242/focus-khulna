@@ -26,3 +26,8 @@ A separate modified-source archive was prepared with these intended changes:
 - The patch is not proof that all ads, redirects, or tracking have been removed.
 
 Review each change against the original source before using the result.
+
+
+## Narrow manifest hardening patch
+
+A separately delivered patch artifact changes the test-only `TestSpWaitActivity` from exported to non-exported. It has passed XML parsing and ZIP integrity checks but has not been rebuilt into an APK or runtime tested. See [patch notes](manifest-hardening.md).
