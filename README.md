@@ -50,4 +50,4 @@ The quarantine branch currently contains the classification register, not moved 
 - Actual app source files have **not** been moved between branches because the repository is public and the decompiled source is excluded.
 - No rebuilt APK, DEX verification, device install, or runtime network comparison has been completed.
 
-See [source inventory](audit/source-inventory.md), [security review queue](audit/security-review-queue.md), [main feature boundary](source/feature-boundary.md), and [branch strategy](architecture/branch-strategy.md).
+See [source inventory](audit/source-inventory.md), [security findings](audit/security-review.md), [security review queue](audit/security-review-queue.md), [main feature boundary](source/feature-boundary.md), and [branch strategy](architecture/branch-strategy.md).
