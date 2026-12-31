@@ -1,0 +1,13 @@
+namespace probe
+
+pub fn add(a: u32, b: u32) -> u32 {
+    a + b
+}
+
+test "addition smoke test" {
+    assert add(19, 23) == 42
+}
+
+pub fn main() -> u8 {
+    if add(19, 23) == 42 { 0 } else { 1 }
+}
