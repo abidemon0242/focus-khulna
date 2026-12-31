@@ -1,0 +1,5 @@
+Package {
+    name: "test_lab_blood_probe"
+    entry: "probe.main"
+    caps: []
+}
