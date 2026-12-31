@@ -28,7 +28,7 @@ The quarantine branch currently contains the classification register, not moved 
 - `patches/` — previous preliminary patch record and limitations.
 - `build/` — rebuild, signing, and validation notes.
 - `architecture/` — branch and dependency strategy.
-- `preview/` — static Test Lab dashboard for browser-based status tracking.
+- `preview/` — public Vercel-hosted static Test Lab dashboard with restrictive browser security headers.
 
 ## Core safety and evidence rules
 
