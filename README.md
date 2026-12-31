@@ -1,6 +1,6 @@
 # Test Lab 🧪 — MovieBox Android Research
 
-A workspace for static analysis, defensive modification, build validation, and controlled testing of the MovieBox Android application.
+A workspace for static analysis, defensive cleanup planning, build validation, and controlled testing of the MovieBox Android application.
 
 ## Current target
 
@@ -12,38 +12,42 @@ A workspace for static analysis, defensive modification, build validation, and c
 | Version code | `50020121` |
 | Original APK size | ~52.51 MiB |
 | Decompiled project archive | ~148.59 MiB |
-| Android minimum / target | Android 6.0 / Android 15 |
+| Decompiled source | 73,383 archive entries; 61,957 Smali files |
+
+## Branch structure
+
+- `main` — intended clean application line: launch, navigation, search, playback, subtitles, downloader, shared runtime, and verified configuration.
+- `quarantine/unneeded-components` — reversible register for ad-only SDKs/UI, proven dead code, and safe duplicate candidates.
+
+The quarantine branch currently contains the classification register, not moved app source files. The repository is public, so decompiled third-party application source is intentionally not uploaded.
 
 ## Workspace
 
-- `audit/` — static findings, permissions, endpoints, and retest checklist.
-- `source/` — handling guidance for original and modified decompiled source.
-- `patches/` — record of defensive changes and known limitations.
-- `build/` — build, signing, and validation notes.
+- `audit/` — static findings, source inventory, and retest checklist.
+- `source/` — source handling and main-branch feature boundary.
+- `patches/` — previous preliminary patch record and limitations.
+- `build/` — rebuild, signing, and validation notes.
+- `architecture/` — branch and dependency strategy.
+- `preview/` — static Test Lab dashboard for browser-based status tracking.
 
-## Safety and evidence rules
+## Core safety and evidence rules
 
-1. Static code presence is not proof that a feature executes at runtime.
-2. Do not claim that all ads, tracking, redirects, or risks are removed without testing.
-3. Preserve an untouched original APK and source archive outside the working copy.
-4. Never commit signing keys, API keys, personal data, or account tokens.
-5. Do not install a rebuilt APK over the original until it has been validated separately.
-6. This repository currently contains workspace documentation, not the proprietary decompiled application source.
+1. Static code presence is not proof of runtime execution.
+2. Keep player, search, subtitles, downloader engine, storage handling, and shared runtime dependencies on the main line.
+3. Do not remove shared `com.transsion` code wholesale; that namespace contains both ad integrations and core features.
+4. Remove ad-only call paths only after references, resources, manifest entries, and providers are reconciled.
+5. Do not bypass membership/entitlement checks, DRM, licensing, server authorization, or service-side protections as part of ad cleanup.
+6. Preserve background work needed for user-requested playback, downloads, and notifications.
+7. Never commit signing keys, API keys, tokens, account data, or private test logs.
 
 ## Current state
 
-- Initial static review completed.
-- A preliminary ad/redirect-reduction patch was prepared in a separate modified-source archive.
-- APK rebuild, DEX verification, installation, and runtime network testing have **not** been completed.
-- The source archive is intentionally not stored here while this repository is public.
+- Source archive integrity checked; initial static dependency inventory recorded.
+- Ad frameworks and app-level integration points identified.
+- Exact duplicate-content scan found duplicate resources/metadata, but no byte-identical Smali duplicates.
+- Main feature boundary documented.
+- `quarantine/unneeded-components` branch created with a candidate register.
+- Actual app source files have **not** been moved between branches because the repository is public and the decompiled source is excluded.
+- No rebuilt APK, DEX verification, device install, or runtime network comparison has been completed.
 
-## Next validation priorities
-
-1. Move this repository to private visibility before adding app source.
-2. Import the original and modified source into separate directories.
-3. Review the patch against the exact source and preserve all unrelated app behaviour.
-4. Build and sign a test APK.
-5. Test launch, playback, downloads, push handling, external links, background network use, and crashes.
-6. Compare network activity before and after the patch.
-
-See the documents under `audit/`, `source/`, `patches/`, and `build/` before continuing.
+See [source inventory](audit/source-inventory.md), [main feature boundary](source/feature-boundary.md), and [branch strategy](architecture/branch-strategy.md).
