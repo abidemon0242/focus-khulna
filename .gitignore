@@ -1,0 +1,29 @@
+# Android build output
+build-output/
+dist/
+*.apk
+*.aab
+*.apks
+
+# Decompiled or expanded app source (keep local until repository is private)
+original-source/
+modified-source/
+*.zip
+*.7z
+*.rar
+
+# Signing material and credentials
+*.jks
+*.keystore
+*.pem
+*.p12
+.env
+.env.*
+secrets/
+credentials/
+
+# Local tooling
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
