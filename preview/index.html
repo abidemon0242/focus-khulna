@@ -2,18 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
-<meta name="description" content="Test Lab — MovieBox Android research dashboard and validation tracker.">
+<meta name="description" content="Test Lab — lightweight installable MovieBox research and validation workspace.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Test Lab 🧪 — MovieBox</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icon.svg">
 <link rel="stylesheet" href="/assets/app.css">
 </head>
 <body><main class="wrap">
-<header><div class="brand"><div class="logo">🧪</div><div><strong>TEST LAB</strong><small>MovieBox · Android research</small></div></div><div class="pill">LOCAL PROJECT DASHBOARD</div></header>
-<section class="hero"><div class="eyebrow">Research workspace / 001</div><h1>MovieBox<br>Test Lab</h1><p>A single place to track the decompiled app review, defensive patch work, build readiness, and real-device validation. This dashboard updates whenever the repository's main branch is deployed.</p><div class="hero-actions"><a class="btn" href="https://github.com/abidemon0242/focus-khulna">↗ Repository</a><a class="btn secondary" href="https://github.com/abidemon0242/focus-khulna/tree/main/audit">Audit notes →</a></div></section>
+<header><div class="brand"><div class="logo">🧪</div><div><strong>TEST LAB</strong><small>MovieBox · Android research</small></div></div><div class="header-actions"><span class="pill" id="networkState">CHECKING CONNECTION</span><button class="install-btn" id="installApp" hidden>Install app</button></div></header>
+<section class="hero"><div class="eyebrow">Research workspace / 001</div><h1>MovieBox<br>Test Lab</h1><p>A lightweight installable workspace for tracking the app review, Blood experiments, defensive patches, build readiness, and device validation. This dashboard updates whenever a repository deployment is published.</p><div class="hero-actions"><a class="btn" href="https://github.com/abidemon0242/focus-khulna">↗ Repository</a><a class="btn secondary" href="https://github.com/abidemon0242/focus-khulna/tree/main/audit">Audit notes →</a></div><p class="install-hint" id="installHint">Use Chrome's menu → Install app or Add to Home screen.</p></section>
 <section class="grid">
 <div class="card span8"><h2>Target application</h2><div class="stats"><div class="stat"><div class="metric">4.0.01</div><div class="metric-sub">App version</div></div><div class="stat"><div class="metric">52.51</div><div class="metric-sub">Original APK · MiB</div></div><div class="stat"><div class="metric">Android 15</div><div class="metric-sub">Target SDK level</div></div></div><ul><li><b>Package:</b> <code>com.community.oneroom</code></li><li><b>Version code:</b> <code>50020121</code></li><li><b>Decompiled archive:</b> approximately 148.59 MiB</li></ul></div>
-<div class="card span4"><h2>Build status</h2><p><span class="status"><i class="dot"></i> Not yet validated</span></p><p class="muted">Source inventory and branch map recorded. App source has not yet been moved into GitHub because this repository is public. No rebuilt APK, DEX verification, install, or runtime test yet.</p><div class="notice">This page is a project dashboard. It is not an in-browser Android emulator.</div></div>
+<div class="card span4"><h2>Build status</h2><p><span class="status"><i class="dot"></i> Blood prototype pending</span></p><p class="muted">The PWA shell is installable. Blood-to-WebAssembly compilation and browser integration are separate validation gates; no Android APK has been rebuilt.</p><div class="notice">This is a browser app, not an Android emulator.</div></div>
 <div class="card span6"><h2>Workstream</h2><div class="links">
 <a class="linkrow" href="https://github.com/abidemon0242/focus-khulna/blob/main/audit/initial-static-review.md"><b>Static review</b><span>Findings & limits ↗</span></a>
 <a class="linkrow" href="https://github.com/abidemon0242/focus-khulna/blob/main/patches/README.md"><b>Patch register</b><span>Changes & caveats ↗</span></a>
@@ -24,6 +30,7 @@
 <a class="linkrow" href="https://github.com/abidemon0242/focus-khulna/blob/main/audit/security-review.md"><b>Security findings</b><span>Manifest & IPC review ↗</span></a>
 <a class="linkrow" href="https://github.com/abidemon0242/focus-khulna/blob/main/patches/manifest-hardening.md"><b>Manifest hardening</b><span>One safe change ↗</span></a>
 <a class="linkrow" href="https://github.com/abidemon0242/focus-khulna/tree/quarantine/unneeded-components"><b>Quarantine branch</b><span>Candidate register ↗</span></a>
+<a class="linkrow" href="https://github.com/abidemon0242/focus-khulna/tree/experiment/blood-port"><b>Blood experiment</b><span>Isolated prototype ↗</span></a>
 </div></div>
 <div class="card span6"><h2>Device test checklist</h2><div class="progress-label"><span>Progress on this browser</span><b id="progressText">0 / 8</b></div><div class="progress"><i id="progressBar"></i></div><div class="checks" id="checks">
 <label class="check"><input type="checkbox" data-id="launch"> App launches and reaches the main screen</label>
@@ -35,8 +42,8 @@
 <label class="check"><input type="checkbox" data-id="background"> Idle/background network activity compared</label>
 <label class="check"><input type="checkbox" data-id="crashes"> Crashes and logs reviewed</label>
 </div><p class="metric-sub">Checklist state is saved only in this browser on this device.</p></div>
-<div class="card span12"><h2>Evidence rules</h2><ul><li>Static code presence is not proof of runtime execution.</li><li>Permission declarations are capabilities, not proof of misuse.</li><li>Do not claim all ads, tracking, or redirects are removed without before/after testing.</li><li>Keep the original APK and source archive untouched as rollback copies.</li><li>Never place signing keys, API keys, tokens, or personal test data in this repository.</li></ul></div>
+<div class="card span12"><h2>Data-saving & evidence rules</h2><ul><li>The PWA caches only its small application shell; future visits should transfer less data.</li><li>Static code presence is not proof of runtime execution.</li><li>Permission declarations are capabilities, not proof of misuse.</li><li>Do not claim all ads, tracking, or redirects are removed without before/after testing.</li><li>Keep the original APK and source archive untouched as rollback copies.</li><li>Never place signing keys, API keys, tokens, or personal test data in this repository.</li></ul></div>
 </section>
-<footer><span>Test Lab 🧪 · MovieBox research workspace</span><span>Dashboard build: <time id="builtAt">loading…</time></span></footer>
+<footer><span>Test Lab 🧪 · Lightweight PWA</span><span>Dashboard build: <time id="builtAt">loading…</time></span></footer>
 </main>
 <script src="/assets/app.js" defer></script></body></html>
