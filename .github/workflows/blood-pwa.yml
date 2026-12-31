@@ -58,6 +58,25 @@ jobs:
         working-directory: blood
         run: blood build probe.main --target wasm32-unknown-unknown --emit exe -o ../preview/blood-probe.wasm
 
+      - name: Execute Blood WebAssembly smoke test
+        run: |
+          node --input-type=module - <<'NODE'
+          import fs from 'node:fs';
+          const bytes = fs.readFileSync('preview/blood-probe.wasm');
+          const module = new WebAssembly.Module(bytes);
+          const imports = WebAssembly.Module.imports(module);
+          const exports = WebAssembly.Module.exports(module);
+          console.log('Wasm imports:', JSON.stringify(imports));
+          console.log('Wasm exports:', JSON.stringify(exports));
+          if (imports.length !== 0) throw new Error('Probe unexpectedly requires imports');
+          const { instance } = await WebAssembly.instantiate(bytes, {});
+          const entry = instance.exports.main ?? instance.exports._start;
+          if (typeof entry !== 'function') throw new Error('No callable main or _start export');
+          const result = entry();
+          if (result !== 0 && result !== undefined) throw new Error('Blood probe returned ' + result);
+          console.log('Blood WebAssembly probe executed successfully');
+          NODE
+
       - name: Validate PWA files
         run: |
           node --check preview/assets/app.js
