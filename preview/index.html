@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="Test Lab — MovieBox Android research dashboard and validation tracker.">
+<title>Test Lab 🧪 — MovieBox</title>
+<style>
+:root{color-scheme:dark;--bg:#080d19;--panel:#101a2d;--panel2:#14213a;--line:#243653;--text:#edf3ff;--muted:#9aabc5;--blue:#73a7ff;--cyan:#5eead4;--amber:#f5c66b;--red:#ff8e8e}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% -10%,#1a3158 0,transparent 40%),var(--bg);color:var(--text);font:15px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+a{color:var(--blue);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1120px;margin:auto;padding:28px 20px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:34px}.brand{display:flex;align-items:center;gap:12px}.logo{width:44px;height:44px;display:grid;place-items:center;border:1px solid #38527b;background:#142744;border-radius:14px;font-size:23px}.brand strong{display:block;font-size:17px;letter-spacing:.2px}.brand small,.muted{color:var(--muted)}.pill{border:1px solid #31557d;border-radius:999px;padding:6px 11px;color:#b9d4ff;background:#12243d;font-size:12px;white-space:nowrap}
+.hero{padding:30px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(130deg,#142746,#10192b 68%);box-shadow:0 18px 60px #0003}.eyebrow{color:var(--cyan);font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.08;margin:10px 0}.hero p{max-width:720px;color:#b7c5dc;margin:0}.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border-radius:11px;border:1px solid #42648e;background:#1d3a60;color:#fff;font-weight:650}.btn.secondary{background:#101a2d;border-color:var(--line);color:#d9e5f7}
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px;margin-top:18px}.card{background:linear-gradient(160deg,#111d31,#0d1626);border:1px solid var(--line);border-radius:17px;padding:20px;min-width:0}.span8{grid-column:span 8}.span4{grid-column:span 4}.span6{grid-column:span 6}.span12{grid-column:span 12}.card h2{font-size:17px;margin:0 0 13px}.metric{font-size:26px;font-weight:750;letter-spacing:-.5px}.metric-sub{font-size:12px;color:var(--muted)}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{padding:14px;border:1px solid #263b59;background:#0b1424;border-radius:13px}.status{display:inline-flex;align-items:center;gap:7px;font-size:12px;color:var(--amber);border:1px solid #65502c;background:#2a2114;border-radius:999px;padding:5px 9px}.dot{width:7px;height:7px;border-radius:50%;background:currentColor}
+ul{padding-left:20px;margin:8px 0;color:#c1cde0}li{margin:7px 0}.links{display:grid;gap:10px}.linkrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px;border:1px solid #263b59;border-radius:12px;background:#0c1627}.linkrow span{color:var(--muted);font-size:12px}
+.checks{display:grid;gap:10px}.check{display:flex;align-items:flex-start;gap:10px;padding:10px;border-radius:10px;background:#0c1627;border:1px solid #223550;color:#dce7f8}.check input{margin-top:5px;accent-color:#70a7ff;width:16px;height:16px}.progress{height:7px;border-radius:99px;background:#24334b;overflow:hidden;margin:12px 0}.progress>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5eead4,#73a7ff);transition:width .2s}.progress-label{display:flex;justify-content:space-between;color:var(--muted);font-size:12px}.notice{border-left:3px solid var(--amber);padding:11px 14px;background:#241e13;color:#e8d6ad;border-radius:0 10px 10px 0;font-size:13px}
+footer{margin-top:24px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:760px){.span8,.span4,.span6{grid-column:span 12}.stats{grid-template-columns:1fr 1fr}.hero{padding:22px}.wrap{padding:18px 14px 40px}}@media(max-width:420px){.stats{grid-template-columns:1fr}}
+</style>
+</head>
+<body><main class="wrap">
+<header><div class="brand"><div class="logo">🧪</div><div><strong>TEST LAB</strong><small>MovieBox · Android research</small></div></div><div class="pill">LOCAL PROJECT DASHBOARD</div></header>
+<section class="hero"><div class="eyebrow">Research workspace / 001</div><h1>MovieBox<br>Test Lab</h1><p>A single place to track the decompiled app review, defensive patch work, build readiness, and real-device validation. This dashboard updates whenever the repository's main branch is deployed.</p><div class="hero-actions"><a class="btn" href="https://github.com/abidemon0242/focus-khulna">↗ Repository</a><a class="btn secondary" href="https://github.com/abidemon0242/focus-khulna/tree/main/audit">Audit notes →</a></div></section>
+<section class="grid">
+<div class="card span8"><h2>Target application</h2><div class="stats"><div class="stat"><div class="metric">4.0.01</div><div class="metric-sub">App version</div></div><div class="stat"><div class="metric">52.51</div><div class="metric-sub">Original APK · MiB</div></div><div class="stat"><div class="metric">Android 15</div><div class="metric-sub">Target SDK level</div></div></div><ul><li><b>Package:</b> <code>com.community.oneroom</code></li><li><b>Version code:</b> <code>50020121</code></li><li><b>Decompiled archive:</b> approximately 148.59 MiB</li></ul></div>
+<div class="card span4"><h2>Build status</h2><p><span class="status"><i class="dot"></i> Not yet validated</span></p><p class="muted">The preliminary source patch has not yet been rebuilt, signed, installed, or tested at runtime.</p><div class="notice">This page is a project dashboard. It is not an in-browser Android emulator.</div></div>
+<div class="card span6"><h2>Workstream</h2><div class="links">
+<a class="linkrow" href="https://github.com/abidemon0242/focus-khulna/blob/main/audit/initial-static-review.md"><b>Static review</b><span>Findings & limits ↗</span></a>
+<a class="linkrow" href="https://github.com/abidemon0242/focus-khulna/blob/main/patches/README.md"><b>Patch register</b><span>Changes & caveats ↗</span></a>
+<a class="linkrow" href="https://github.com/abidemon0242/focus-khulna/blob/main/build/README.md"><b>Build notes</b><span>APK rebuild guide ↗</span></a>
+<a class="linkrow" href="https://github.com/abidemon0242/focus-khulna/blob/main/audit/retest-checklist.md"><b>Retest checklist</b><span>Validation plan ↗</span></a>
+</div></div>
+<div class="card span6"><h2>Device test checklist</h2><div class="progress-label"><span>Progress on this browser</span><b id="progressText">0 / 8</b></div><div class="progress"><i id="progressBar"></i></div><div class="checks" id="checks">
+<label class="check"><input type="checkbox" data-id="launch"> App launches and reaches the main screen</label>
+<label class="check"><input type="checkbox" data-id="search"> Search and navigation work</label>
+<label class="check"><input type="checkbox" data-id="playback"> Video playback works</label>
+<label class="check"><input type="checkbox" data-id="download"> Download flow works</label>
+<label class="check"><input type="checkbox" data-id="push"> Push notification behaviour checked</label>
+<label class="check"><input type="checkbox" data-id="links"> External links and redirects checked</label>
+<label class="check"><input type="checkbox" data-id="background"> Idle/background network activity compared</label>
+<label class="check"><input type="checkbox" data-id="crashes"> Crashes and logs reviewed</label>
+</div><p class="metric-sub">Checklist state is saved only in this browser on this device.</p></div>
+<div class="card span12"><h2>Evidence rules</h2><ul><li>Static code presence is not proof of runtime execution.</li><li>Permission declarations are capabilities, not proof of misuse.</li><li>Do not claim all ads, tracking, or redirects are removed without before/after testing.</li><li>Keep the original APK and source archive untouched as rollback copies.</li><li>Never place signing keys, API keys, tokens, or personal test data in this repository.</li></ul></div>
+</section>
+<footer><span>Test Lab 🧪 · MovieBox research workspace</span><span>Dashboard build: <time id="builtAt">loading…</time></span></footer>
+</main>
+<script>
+(()=>{const key='test-lab-moviebox-checks-v1';let saved={};try{saved=JSON.parse(localStorage.getItem(key)||'{}')}catch{}const boxes=[...document.querySelectorAll('#checks input')];function render(){let n=0;for(const b of boxes){b.checked=!!saved[b.dataset.id];if(b.checked)n++}document.querySelector('#progressText').textContent=n+' / '+boxes.length;document.querySelector('#progressBar').style.width=(n/boxes.length*100)+'%'}for(const b of boxes)b.addEventListener('change',()=>{saved[b.dataset.id]=b.checked;try{localStorage.setItem(key,JSON.stringify(saved))}catch{}render()});render();document.querySelector('#builtAt').textContent=new Date(document.lastModified).toLocaleString()})();
+</script></body></html>
